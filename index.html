@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TILDE — V2 Blanco Amarillo Lila</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#FFFDF7;
+  --negro:#2B0E20;
+  --rosa:#950E51;
+  --gris:#F2E8EC;
+  --amarillo:#EFDFB3;
+  --blanco:#FFFEFB;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{
+  font-family:'Archivo',sans-serif;
+  background:var(--papel);
+  color:var(--negro);
+  overflow-x:clip;
+  font-size:16px;
+  line-height:1.55;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+.display{font-family:'Archivo Black',sans-serif;line-height:.96;letter-spacing:-.01em;text-transform:uppercase}
+.it{
+  font-family:'Archivo',sans-serif;font-style:italic;font-weight:850;font-stretch:118%;
+  text-transform:none;letter-spacing:-.01em;display:inline-block;line-height:1.06;padding-bottom:.04em;
+  color:var(--rosa);
+}
+.eyebrow{
+  font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:.5em;
+}
+.eyebrow::before{content:"´";font-family:'Archivo Black';font-size:1.6em;line-height:0;transform:translateY(.18em);color:var(--rosa)}
+.section{padding:60px 20px;position:relative}
+.wrap{max-width:1100px;margin:0 auto}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+.btn{
+  display:inline-block;background:var(--negro);color:var(--papel);
+  font-weight:700;font-size:.92rem;letter-spacing:.04em;
+  padding:14px 28px;border-radius:999px;transition:transform .25s, background .25s;
+}
+.btn:hover{transform:translateY(-3px);background:var(--rosa)}
+.btn:active{transform:translateY(1px)}
+.btn.rosa{background:var(--rosa)}
+.btn.rosa:hover{background:var(--negro)}
+.btn.claro{background:var(--papel);color:var(--negro)}
+.btn.claro:hover{background:var(--negro);color:var(--papel)}
+
+/* ---------- header ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:98;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:13px 20px;
+  background:rgba(255,253,247,.88);backdrop-filter:blur(10px);
+  border-bottom:1.5px solid var(--negro);
+}
+.logo{font-family:'Archivo Black';font-size:1.3rem;letter-spacing:.06em}
+.logo span{color:var(--rosa)}
+nav{display:none;gap:24px;font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+nav a:hover{color:var(--rosa)}
+.cart-pill{
+  font-size:.7rem;font-weight:700;letter-spacing:.1em;
+  border:1.5px solid var(--negro);border-radius:999px;padding:7px 14px;
+}
+@media(min-width:880px){nav{display:flex}}
+
+/* ---------- hero slider ---------- */
+.hero-slider{position:relative}
+.hslides{
+  display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.hslides::-webkit-scrollbar{display:none}
+.hslide{
+  width:100vw;flex-shrink:0;scroll-snap-align:start;
+  min-height:100svh;display:grid;align-items:end;
+  padding:92px 20px 0;position:relative;overflow:hidden;
+}
+.hslide.s2{background:var(--amarillo);color:var(--negro)}
+.hero-grid{
+  max-width:1100px;margin:0 auto;width:100%;
+  display:grid;gap:24px;align-items:end;padding-bottom:64px;
+}
+.hslide h1{font-size:clamp(2.7rem,10.5vw,6.6rem)}
+.hero-sub{max-width:400px;font-size:1.02rem}
+.hslide.s2 .hero-sub{color:rgba(43,14,32,.85)}
+.hslide.s2 .eyebrow{color:var(--rosa)}
+.hero-photo{
+  position:relative;border-radius:18px;overflow:hidden;
+  border:2px solid var(--negro);
+  box-shadow:9px 9px 0 var(--rosa);
+  aspect-ratio:4/5;
+}
+.hslide.s2 .hero-photo{border-color:var(--negro);background:var(--blanco);color:var(--negro);box-shadow:9px 9px 0 var(--blanco)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.tilde-float{
+  position:absolute;font-family:'Archivo Black';color:var(--rosa);
+  font-size:clamp(8rem,24vw,17rem);line-height:0;
+  top:22%;right:-2%;opacity:.9;pointer-events:none;
+  z-index:0;
+}
+.hslide.s2 .tilde-float{opacity:.85}
+.hdots{
+  position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
+  display:flex;gap:8px;z-index:5;
+}
+.hdots i{
+  width:10px;height:10px;border-radius:50%;
+  border:2px solid var(--rosa);background:transparent;transition:background .3s;cursor:pointer;
+}
+.hdots i.on{background:var(--rosa)}
+.hslide-hint{
+  position:absolute;bottom:18px;right:20px;z-index:5;
+  font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;opacity:.6;
+  display:flex;align-items:center;gap:7px;
+}
+.hslide-hint::after{content:"→";font-size:.95rem;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@media(min-width:880px){
+  .hero-grid{grid-template-columns:1.15fr .85fr;gap:46px}
+}
+
+/* ---------- marquee ---------- */
+.marquee{
+  background:var(--rosa);color:var(--papel);
+  border-top:2px solid var(--negro);border-bottom:2px solid var(--negro);
+  overflow:hidden;white-space:nowrap;padding:12px 0;
+}
+.marquee.oscuro{background:var(--negro)}
+.marquee-track{display:inline-block;animation:scrolltrack 28s linear infinite}
+.marquee.oscuro .marquee-track{animation-duration:34s}
+.marquee span{
+  font-family:'Archivo Black';font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;
+  margin:0 24px;display:inline-block;
+}
+.marquee b{font-family:'Archivo Black';margin:0 4px;color:var(--negro)}
+.marquee.oscuro b{color:var(--rosa)}
+@keyframes scrolltrack{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- frase de marca ---------- */
+.frase{background:var(--amarillo);color:var(--negro);text-align:center;padding:72px 20px;border-bottom:2px solid var(--negro)}
+.frase h2{font-size:clamp(2.2rem,8vw,4.6rem);max-width:880px;margin:0 auto 18px}
+.frase p{max-width:520px;margin:0 auto;font-size:1.02rem;color:rgba(43,14,32,.8)}
+
+/* ---------- carrusel base ---------- */
+.rail{
+  display:flex;gap:16px;overflow-x:auto;padding:6px 20px 16px;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.rail::-webkit-scrollbar{display:none}
+.rail-hint{
+  padding:0 20px;max-width:1100px;margin:2px auto 0;
+  font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;opacity:.55;
+  display:flex;align-items:center;gap:8px;
+}
+.rail-hint::after{content:"→";font-size:1rem;animation:nudge 1.6s ease-in-out infinite}
+
+/* ---------- proceso ---------- */
+.proceso{background:var(--papel);padding:60px 0}
+.proc-head{padding:0 20px;max-width:1100px;margin:0 auto 26px}
+.proc-head h2{font-size:clamp(1.9rem,6vw,3.2rem);margin-top:10px}
+.pcard{
+  width:min(76vw,380px);flex-shrink:0;scroll-snap-align:center;
+  border:2px solid var(--negro);border-radius:18px;overflow:hidden;background:var(--blanco);
+  display:flex;flex-direction:column;
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.pcard:hover{transform:translateY(-5px);box-shadow:7px 7px 0 var(--rosa)}
+.pcard-img{aspect-ratio:4/3;position:relative;overflow:hidden;flex-shrink:0}
+.pcard-img img{width:100%;height:100%;object-fit:cover}
+.pcard-img img.contain{object-fit:contain;padding:18px;background:var(--gris)}
+.pcard-body{padding:16px 20px 22px}
+.paso-num{
+  font-family:'Archivo Black';font-size:.74rem;letter-spacing:.14em;
+  display:inline-block;padding:6px 12px;border-radius:999px;margin-bottom:9px;
+  background:var(--negro);color:var(--papel);
+}
+.pcard h3{font-family:'Archivo Black';font-size:1.08rem;text-transform:uppercase;margin-bottom:6px}
+.pcard p{font-size:.88rem;color:#5a4650}
+.pcard.final{
+  background:var(--rosa);color:var(--papel);justify-content:center;align-items:flex-start;
+  padding:28px;width:min(66vw,320px);gap:16px;
+}
+.pcard.final:hover{box-shadow:7px 7px 0 var(--negro)}
+.pcard.final h3{font-size:1.5rem;color:var(--papel)}
+.ph{
+  width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  text-align:center;padding:22px;position:relative;background:var(--gris);
+}
+.ph::before{
+  content:"´";font-family:'Archivo Black';font-size:5.5rem;line-height:.8;color:var(--rosa);opacity:.3;
+}
+.ph b{font-family:'Archivo Black';font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+
+/* ---------- colecciones ---------- */
+.colecciones{background:var(--gris);border-top:2px solid var(--negro);border-bottom:2px solid var(--negro);padding:60px 0}
+.col-head{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;
+  margin:0 auto 26px;padding:0 20px;max-width:1100px;
+}
+.col-head h2{font-size:clamp(1.9rem,6vw,3.2rem);margin-top:10px}
+.col-card{
+  position:relative;border-radius:18px;overflow:hidden;border:2px solid var(--negro);
+  width:min(64vw,290px);aspect-ratio:4/5;background:var(--blanco);flex-shrink:0;
+  scroll-snap-align:center;
+}
+.col-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.col-card:hover img{transform:scale(1.05)}
+.col-tag{
+  position:absolute;left:12px;bottom:12px;
+  background:var(--papel);border:2px solid var(--negro);border-radius:999px;
+  font-family:'Archivo Black';font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+  padding:8px 15px;
+}
+.col-card.tcard{background:var(--rosa);color:var(--papel)}
+.tcard-inner{
+  height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;text-align:center;padding:24px;
+}
+.tcard-tilde{font-family:'Archivo Black';font-size:4.5rem;line-height:.7;color:var(--papel)}
+.tcard-inner b{font-size:1.6rem}
+.tcard-inner small{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+
+/* ---------- piezas unicas ---------- */
+.unicas{background:var(--rosa);color:var(--blanco);overflow:hidden;border-top:2px solid var(--negro)}
+.unicas-grid{display:grid;gap:36px;align-items:center}
+.unicas .eyebrow{color:var(--amarillo)}.unicas .eyebrow::before{color:var(--amarillo)}
+.unicas h2{font-size:clamp(2.1rem,7vw,4rem);margin:12px 0 14px}.unicas .it{color:var(--amarillo)}
+.unicas p{color:rgba(255,254,251,.92);max-width:470px;margin-bottom:13px}
+.unicas-stats{display:flex;gap:28px;margin:18px 0 24px}
+.stat b{font-family:'Archivo Black';font-size:1.9rem;display:block;color:var(--amarillo)}
+.stat span{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
+.unicas-photo{position:relative;max-width:400px}
+.unicas-photo .frame{
+  border-radius:18px;overflow:hidden;border:2px solid var(--papel);
+  box-shadow:10px 10px 0 var(--amarillo);transform:rotate(2deg);
+  transition:transform .3s ease;
+}
+.unicas-photo:hover .frame{transform:rotate(0deg)}
+.badge-quedan{
+  position:absolute;top:-13px;right:-4px;z-index:2;
+  background:var(--amarillo);color:var(--negro);border:2px solid var(--negro);
+  font-family:'Archivo Black';font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;
+  padding:8px 15px;border-radius:999px;transform:rotate(6deg);
+}
+.frame-caption{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  margin-top:24px;padding:14px 18px;
+  background:var(--papel);color:var(--negro);
+  border:2px solid var(--negro);border-radius:18px;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.frame-caption:hover{transform:translateY(-3px);box-shadow:5px 5px 0 var(--amarillo)}
+.frame-caption b{font-family:'Archivo Black';font-size:.95rem;text-transform:uppercase;display:block}
+.frame-caption small{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.frame-caption em{
+  font-family:'Archivo Black';font-style:normal;font-size:1.25rem;color:var(--rosa);white-space:nowrap;
+}
+@media(min-width:880px){.unicas-grid{grid-template-columns:1fr 1fr;gap:56px}}
+
+/* ---------- isidora + talleres ---------- */
+.duo{background:var(--papel)}
+.duo-grid{display:grid;gap:20px;max-width:1100px;margin:0 auto}
+.duo-card{
+  border:2px solid var(--negro);border-radius:18px;overflow:hidden;position:relative;
+  min-height:480px;display:flex;flex-direction:column;justify-content:flex-end;
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.duo-card:hover{transform:translateY(-5px);box-shadow:8px 8px 0 var(--rosa)}
+.duo-card .bgph{position:absolute;inset:0}
+.duo-card .bgph .ph{height:100%}
+.duo-card .overlay{
+  position:relative;z-index:2;padding:24px;
+  background:linear-gradient(to top,rgba(43,14,32,.92) 35%,rgba(43,14,32,0));
+  color:var(--papel);padding-top:84px;
+}
+.duo-card .overlay .eyebrow{color:var(--rosa)}
+.duo-card h2{font-size:clamp(1.6rem,5vw,2.3rem);margin:9px 0}
+.duo-card.tall{background:var(--blanco)}
+.duo-card.tall .overlay{background:none;color:var(--negro);padding-top:24px}
+.duo-card p{font-size:.92rem;max-width:430px}
+.duo-card blockquote{
+  font-family:'Archivo';font-style:italic;font-weight:500;font-size:1.08rem;line-height:1.35;
+  border-left:3px solid var(--rosa);padding-left:13px;margin:12px 0 6px;
+}
+.tall-list{list-style:none;margin:14px 0 20px;display:grid;gap:8px}
+.tall-list li{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;font-weight:500}
+.tall-list li::before{content:"´";font-family:'Archivo Black';font-size:1.25rem;line-height:1;color:var(--rosa)}
+@media(min-width:880px){.duo-grid{grid-template-columns:1fr 1fr}}
+
+/* ---------- tiendas ---------- */
+.tiendas-head{background:var(--papel);padding:50px 20px 0;text-align:center}
+.tiendas-head h2{font-size:clamp(1.8rem,6vw,3rem);margin:10px 0 24px}
+.tiendas-list{max-width:760px;margin:0 auto;padding:0 20px 60px}
+.tienda{border:2px solid var(--negro);border-radius:18px;background:var(--blanco);margin-bottom:12px;overflow:hidden;transition:box-shadow .25s}
+.tienda[open]{box-shadow:6px 6px 0 var(--amarillo)}
+.tienda summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px}
+.tienda summary::-webkit-details-marker{display:none}
+.tienda summary b{font-family:'Archivo Black';text-transform:uppercase;font-size:.95rem;text-align:left}
+.tienda .meta{display:flex;align-items:center;gap:10px}
+.tienda .ciudad{font-weight:700;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;background:var(--gris);border:2px solid var(--negro);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.tienda .chev{font-family:'Archivo Black';font-size:1.2rem;color:var(--rosa);transition:transform .3s;line-height:1}
+.tienda[open] .chev{transform:rotate(45deg)}
+.tienda .dir{padding:0 20px 16px;font-size:.86rem;color:#5a4650}
+
+/* ---------- cierre ---------- */
+.cierre{
+  background:var(--rosa);color:var(--papel);text-align:center;
+  border-top:2px solid var(--negro);padding:76px 20px;position:relative;overflow:hidden;
+}
+.cierre .eyebrow{color:var(--papel)}
+.cierre .eyebrow::before{color:var(--negro)}
+.cierre h2{font-size:clamp(2.2rem,9vw,4.6rem);margin-bottom:14px}
+.cierre p{max-width:460px;margin:0 auto 28px;color:rgba(255,253,247,.92)}
+.news{
+  display:flex;max-width:440px;margin:0 auto;border:2px solid var(--negro);
+  border-radius:999px;overflow:hidden;background:var(--papel);
+}
+.news input{
+  flex:1;border:0;padding:14px 20px;font-family:'Archivo';font-size:.92rem;background:transparent;color:var(--negro);min-width:0;
+}
+.news input:focus{outline:none}
+.news button{
+  border:0;background:var(--negro);color:var(--papel);font-family:'Archivo Black';
+  font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;padding:0 22px;cursor:pointer;
+}
+.tilde-bg{
+  position:absolute;font-family:'Archivo Black';font-size:24rem;line-height:0;
+  color:rgba(255,253,247,.12);bottom:-2rem;left:-4rem;pointer-events:none;
+}
+
+footer{background:var(--negro);color:var(--papel);padding:42px 20px 32px;text-align:center}
+footer .logo{font-size:1.6rem;margin-bottom:11px}
+footer p{font-size:.78rem;color:rgba(255,253,247,.6);max-width:500px;margin:0 auto}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* mobile: foto primero, titulo despues */
+@media(max-width:879px){
+  .hslide{padding-top:74px}
+  .hero-photo{order:-1;aspect-ratio:4/4.2}
+  .hero-photo img{object-position:50% 22%}
+  .hero-grid{padding-bottom:46px;gap:16px;align-items:start}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">TILDE<span>´</span></div>
+  <nav>
+    <a href="#colecciones">Aros</a>
+    <a href="#unicas">Piezas Únicas</a>
+    <a href="#duo">Talleres</a>
+    <a href="#tiendas">Tiendas</a>
+  </nav>
+  <div class="cart-pill">CARRITO · 0</div>
+</header>
+
+<!-- 1 · HERO SLIDER -->
+<section class="hero-slider" id="inicio">
+  <div class="hslides" id="hslides">
+
+    <div class="hslide s1">
+      <div class="tilde-float">´</div>
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Hecho a mano en Chile</span>
+          <h1 class="display">Acentúa<br><span class="it">tu estilo</span></h1>
+          <p class="hero-sub" style="margin:18px 0 26px">Aros y accesorios de arcilla polimérica, diseñados y hechos a mano por Isidora en su taller.</p>
+          <a class="btn" href="#colecciones">Ver aros</a>
+        </div>
+        <div class="hero-photo">
+          <img src="https://tildestudio.cl/cdn/shop/collections/TILDE05_1671_copia.jpg?v=1761792037&width=900" alt="Modelo con aros Tilde de la colección Pop & Glow">
+        </div>
+      </div>
+      <div class="hslide-hint">Desliza</div>
+    </div>
+
+    <div class="hslide s2">
+      <div class="tilde-float">´</div>
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Talleres · una vez al mes</span>
+          <h1 class="display">Crea tus<br><span class="it">propios aros</span></h1>
+          <p class="hero-sub" style="margin:18px 0 26px">Una tarde en el taller, con todos los materiales incluidos. Te vas a casa con dos pares hechos por ti.</p>
+          <a class="btn rosa" href="#duo">Reservar mi cupo</a>
+        </div>
+        <div class="hero-photo">
+          <div class="ph">
+            <b>El taller · foto en producción</b>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="hdots" id="hdots"><i class="on"></i><i></i></div>
+</section>
+
+<!-- 2 · MARQUEE TRUST -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Hecho a mano en Chile <b>´</b></span><span>Más ligeros que una moneda <b>´</b></span><span>Despacho express RM el mismo día <b>´</b></span><span>6 meses de garantía <b>´</b></span><span>Diseños 100% originales <b>´</b></span>
+    <span>Hecho a mano en Chile <b>´</b></span><span>Más ligeros que una moneda <b>´</b></span><span>Despacho express RM el mismo día <b>´</b></span><span>6 meses de garantía <b>´</b></span><span>Diseños 100% originales <b>´</b></span>
+  </div>
+</div>
+
+<!-- 3 · FRASE DE MARCA -->
+<section class="frase">
+  <h2 class="display reveal">Para personas <span class="it">agudas</span></h2>
+  <p class="reveal d1">Piezas con color, volumen y carácter. Si andas buscando algo discreto, acá no lo vas a encontrar.</p>
+</section>
+
+<!-- 4 · PROCESO: carrusel -->
+<section class="proceso" id="proceso">
+  <div class="proc-head">
+    <span class="eyebrow reveal">Del taller a tu oreja</span>
+    <h2 class="display reveal d1">Cada pieza pasa por estas manos</h2>
+  </div>
+  <div class="rail reveal d1">
+    <article class="pcard">
+      <div class="pcard-img"><div class="ph">
+        <b>El taller · foto en producción</b>
+      </div></div>
+      <div class="pcard-body">
+        <span class="paso-num">Paso 1</span>
+        <h3>El color se mezcla a mano</h3>
+        <p>Cada tono se logra combinando arcillas, como quien mezcla pintura. No hay dos lotes iguales.</p>
+      </div>
+    </article>
+    <article class="pcard">
+      <div class="pcard-img"><img src="https://tildestudio.cl/cdn/shop/files/TARJETONES_4126x5169px.png?v=1777608068&width=600" alt="Aros con patrón de murrina" class="contain"></div>
+      <div class="pcard-body">
+        <span class="paso-num">Paso 2</span>
+        <h3>El diseño toma forma</h3>
+        <p>Técnicas como la murrina, el terrazo y la flor convierten la arcilla en patrones que no se pueden copiar.</p>
+      </div>
+    </article>
+    <article class="pcard">
+      <div class="pcard-img"><div class="ph">
+        <b>El taller · foto en producción</b>
+      </div></div>
+      <div class="pcard-body">
+        <span class="paso-num">Paso 3</span>
+        <h3>Horno, lija y ensamble</h3>
+        <p>Cada aro se hornea, se pule y se arma a mano, hasta quedar ultraligero y resistente.</p>
+      </div>
+    </article>
+    <article class="pcard">
+      <div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0432/1738/7676/files/bolsastilde_480x480.png?v=1722889137" alt="Empaque de Tilde listo para despachar" class="contain"></div>
+      <div class="pcard-body">
+        <span class="paso-num">Paso 4</span>
+        <h3>De mi taller a tu casa</h3>
+        <p>Con caja de presentación y despacho a todo Chile. En la RM, compra antes de las 12 y llega el mismo día.</p>
+      </div>
+    </article>
+    <article class="pcard final">
+      <h3 class="display">¿Lista para<br>la tuya?</h3>
+      <a class="btn claro" href="#colecciones">Ver aros</a>
+    </article>
+  </div>
+  <div class="rail-hint">Desliza</div>
+</section>
+
+<!-- 5 · COLECCIONES: carrusel -->
+<section class="colecciones" id="colecciones">
+  <div class="col-head">
+    <div>
+      <span class="eyebrow reveal">Las colecciones</span>
+      <h2 class="display reveal d1">¿Cuánto color quieres hoy?</h2>
+    </div>
+    <a class="btn reveal d2" href="#">Ver todo</a>
+  </div>
+  <div class="rail reveal d1">
+    <a class="col-card" href="#">
+      <img src="https://tildestudio.cl/cdn/shop/files/TILDE03_1555_copia.jpg?v=1765401938&width=700" alt="Colección Pop & Glow">
+      <span class="col-tag">Pop & Glow</span>
+    </a>
+    <a class="col-card" href="#">
+      <img src="https://tildestudio.cl/cdn/shop/files/TILDE011_1860copia_ca555b40-015c-4cbd-ac73-c580c73bd35d.jpg?v=1761966639&width=700" alt="Aros rafia burdeo verde oliva en modelo">
+      <span class="col-tag">Aros</span>
+    </a>
+    <a class="col-card" href="#">
+      <img src="https://tildestudio.cl/cdn/shop/files/TILDE05_1671copia.jpg?v=1762033321&width=700" alt="Collar cordón blanco perla en modelo">
+      <span class="col-tag">Collares</span>
+    </a>
+    <a class="col-card" href="#">
+      <img src="https://tildestudio.cl/cdn/shop/files/TILDE011_1795copia.jpg?v=1762028612&width=700" alt="Aros argollas rayas rosado rojo en modelo">
+      <span class="col-tag">Nuevos</span>
+    </a>
+    <a class="col-card" href="#">
+      <img src="https://tildestudio.cl/cdn/shop/files/TILDE05_1660copia_5a2d2d89-b286-42be-8c6f-c10ba7bb126a.jpg?v=1762032944&width=700" alt="Aros rayas verde azul en modelo">
+      <span class="col-tag">Accesorios pelo</span>
+    </a>
+    <a class="col-card tcard" href="#duo">
+      <div class="tcard-inner">
+        <span class="tcard-tilde">´</span>
+        <b class="display">Talleres</b>
+        <small>Una vez al mes · cupos limitados</small>
+      </div>
+      <span class="col-tag">Reservar</span>
+    </a>
+  </div>
+  <div class="rail-hint">Desliza</div>
+</section>
+
+<!-- 6 · PIEZAS ÚNICAS -->
+<section class="section unicas" id="unicas">
+  <div class="wrap unicas-grid">
+    <div>
+      <span class="eyebrow reveal">Colección limitada</span>
+      <h2 class="display reveal d1">Piezas <span class="it">únicas</span></h2>
+      <p class="reveal d2">Hechas a mano con la técnica de murrina, a partir de retazos de arcilla. Cada cilindro da para muy pocas piezas, y cuando se acaba, ese patrón no vuelve a existir.</p>
+      <p class="reveal d2"><b>Pocas unidades. Imposibles de copiar. Imposibles de repetir.</b></p>
+      <div class="unicas-stats reveal d3">
+        <div class="stat"><b>6</b><span>Modelos</span></div>
+        <div class="stat"><b>16</b><span>Piezas</span></div>
+        <div class="stat"><b>0</b><span>Repeticiones</span></div>
+      </div>
+      <a class="btn claro reveal d4" href="#">Ver la colección →</a>
+    </div>
+    <div class="unicas-photo reveal d2">
+      <span class="badge-quedan">Quedan 3</span>
+      <div class="frame">
+        <img src="https://tildestudio.cl/cdn/shop/files/TARJETONES_4126x5169px.png?v=1777608068&width=800" alt="Aros cuadrado óvalo de la colección Piezas Únicas">
+      </div>
+      <a class="frame-caption" href="#">
+        <span><b>Aros Cuadrado Óvalo</b><small>Pieza única · murrina</small></span>
+        <em>$17.990</em>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · ISIDORA + TALLERES -->
+<section class="section duo" id="duo">
+  <div class="duo-grid">
+    <div class="duo-card isi reveal">
+      <div class="bgph"><div class="ph">
+        <b>Retrato de Isidora · foto en producción</b>
+      </div></div>
+      <div class="overlay">
+        <span class="eyebrow">La mano detrás de cada pieza</span>
+        <h2 class="display">Hola, soy <span class="it">Isidora</span></h2>
+        <blockquote>"No hago accesorios para combinar. Hago accesorios para que te reconozcan."</blockquote>
+        <p style="font-size:.84rem;opacity:.85">Fundadora y diseñadora de Tilde. Cada pieza nace en su taller, en Chile.</p>
+      </div>
+    </div>
+    <div class="duo-card tall reveal d1">
+      <div class="overlay">
+        <span class="eyebrow">Una vez al mes · cupos limitados</span>
+        <h2 class="display">Aprende a crear <span class="it">tus aros</span></h2>
+        <p>Una tarde para desconectarte, meter las manos en la arcilla y volver a casa con dos pares de aros hechos por ti.</p>
+        <ul class="tall-list">
+          <li>Técnicas de terrazo y flor</li>
+          <li>Materiales y manual incluidos</li>
+          <li>Café y algo rico para la tarde</li>
+          <li>Te llevas dos pares hechos por ti</li>
+        </ul>
+        <a class="btn rosa" href="#">Reservar mi cupo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · TIENDAS -->
+<section class="tiendas-head" id="tiendas">
+  <span class="eyebrow reveal">También en persona</span>
+  <h2 class="display reveal d1">Estamos en varias partes de <span class="it">Chile</span></h2>
+</section>
+<div class="tiendas-list reveal">
+  <details class="tienda"><summary><b>Revelde · Drugstore</b><span class="meta"><span class="ciudad">Providencia</span><span class="chev">+</span></span></summary><p class="dir">Dirección y horario · dato por completar</p></details>
+  <details class="tienda"><summary><b>Garbo</b><span class="meta"><span class="ciudad">Buin</span><span class="chev">+</span></span></summary><p class="dir">Dirección y horario · dato por completar</p></details>
+  <details class="tienda"><summary><b>Campera</b><span class="meta"><span class="ciudad">Pirque</span><span class="chev">+</span></span></summary><p class="dir">Dirección y horario · dato por completar</p></details>
+  <details class="tienda"><summary><b>Boulevard Hermansen</b><span class="meta"><span class="ciudad">Maitencillo</span><span class="chev">+</span></span></summary><p class="dir">Dirección y horario · dato por completar</p></details>
+  <details class="tienda"><summary><b>The Group</b><span class="meta"><span class="ciudad">Con Cón</span><span class="chev">+</span></span></summary><p class="dir">Dirección y horario · dato por completar</p></details>
+  <details class="tienda"><summary><b>Santísima Moda</b><span class="meta"><span class="ciudad">Chillán</span><span class="chev">+</span></span></summary><p class="dir">Dirección y horario · dato por completar</p></details>
+  <details class="tienda"><summary><b>Casa Maldiva</b><span class="meta"><span class="ciudad">Temuco</span><span class="chev">+</span></span></summary><p class="dir">Dirección y horario · dato por completar</p></details>
+</div>
+
+<!-- 9 · CIERRE -->
+<section class="cierre">
+  <div class="tilde-bg">´</div>
+  <span class="eyebrow reveal">Entérate primero</span>
+  <h2 class="display reveal d1">Nada básico<br>llega a tu correo</h2>
+  <p class="reveal d2">Lanzamientos, Piezas Únicas antes que nadie y fechas de talleres.</p>
+  <div class="news reveal d3">
+    <input type="email" placeholder="tucorreo@ejemplo.cl" aria-label="Correo electrónico">
+    <button type="button">Unirme</button>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">TILDE<span style="color:var(--rosa)">´</span></div>
+  <p>Accesorios de arcilla polimérica hechos a mano en Chile. Diseños 100% originales para acentuar tu estilo.</p>
+</footer>
+
+<script>
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const hslides = document.getElementById('hslides');
+const hdots = document.querySelectorAll('#hdots i');
+hslides.addEventListener('scroll', ()=>{
+  const idx = Math.round(hslides.scrollLeft / hslides.clientWidth);
+  hdots.forEach((d,i)=>d.classList.toggle('on', i===idx));
+},{passive:true});
+hdots.forEach((d,i)=>{
+  d.addEventListener('click', ()=>{
+    hslides.scrollTo({left: i*hslides.clientWidth, behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
